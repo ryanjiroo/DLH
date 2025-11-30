@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Environmental Department Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7CBD1E",
+                        "secondary": "#BCEB3C",
+                        "accent": "#F1F864",
+                        "background": "#FCF9F9",
+                        "text-primary": "#141711",
+                        "text-secondary": "#728764",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+</head>
+<body class="bg-background font-display text-text-primary">
+<div class="flex min-h-screen">
+<aside class="w-64 bg-background p-6 shadow-soft hidden lg:flex flex-col justify-between">
+<div>
+<h1 class="text-2xl font-bold text-primary mb-8">Dinas Lingkungan Hidup</h1>
+<nav class="flex flex-col space-y-2">
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg bg-secondary text-text-primary font-bold" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-secondary/50" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Manage Divisions</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-secondary/50" href="#">
+<span class="material-symbols-outlined">article</span>
+<span>Manage Articles</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-secondary/50" href="#">
+<span class="material-symbols-outlined">campaign</span>
+<span>Manage Feedback</span>
+</a>
+</nav>
+</div>
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-secondary/50" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Logout</span>
+</a>
+</aside>
+<main class="flex-1 p-6 lg:p-10">
+<div class="max-w-7xl mx-auto">
+<div class="flex justify-between items-center mb-8">
+<h1 class="text-4xl font-bold text-text-primary">Dashboard</h1>
+<button class="lg:hidden text-text-primary">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+<div class="bg-white rounded-lg p-6 shadow-soft border border-secondary/50">
+<h2 class="text-text-secondary text-lg font-medium mb-2">Total Articles</h2>
+<p class="text-4xl font-bold text-primary">120</p>
+</div>
+<div class="bg-white rounded-lg p-6 shadow-soft border border-secondary/50">
+<h2 class="text-text-secondary text-lg font-medium mb-2">Feedback Count</h2>
+<p class="text-4xl font-bold text-primary">75</p>
+</div>
+<div class="bg-white rounded-lg p-6 shadow-soft border border-secondary/50">
+<h2 class="text-text-secondary text-lg font-medium mb-2">Data Summaries</h2>
+<p class="text-4xl font-bold text-primary">50</p>
+</div>
+</div>
+<div class="bg-white rounded-xl shadow-soft overflow-hidden mb-8">
+<div class="p-6 flex justify-between items-center">
+<h2 class="text-2xl font-bold text-text-primary">Manage Articles</h2>
+<button class="bg-primary text-white font-bold py-2 px-4 rounded-lg flex items-center gap-2 hover:bg-opacity-90 transition-colors">
+<span class="material-symbols-outlined">add</span>
+<span>Add Article</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-background border-b border-secondary/50">
+<th class="p-4 font-bold">Title</th>
+<th class="p-4 font-bold">Author</th>
+<th class="p-4 font-bold">Date</th>
+<th class="p-4 font-bold">Status</th>
+<th class="p-4 font-bold text-right">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-secondary/30">
+<td class="p-4">The Importance of Recycling</td>
+<td class="p-4 text-text-secondary">Budi Santoso</td>
+<td class="p-4 text-text-secondary">2024-01-15</td>
+<td class="p-4"><span class="bg-accent/50 text-text-primary px-3 py-1 rounded-full text-sm font-medium">Published</span></td>
+<td class="p-4 text-right">
+<button class="text-primary hover:text-opacity-80 font-bold">Edit</button>
+<button class="text-red-500 hover:text-red-700 ml-4 font-bold">Delete</button>
+</td>
+</tr>
+<tr class="border-b border-secondary/30">
+<td class="p-4">Reducing Plastic Waste</td>
+<td class="p-4 text-text-secondary">Citra Lestari</td>
+<td class="p-4 text-text-secondary">2024-02-20</td>
+<td class="p-4"><span class="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">Draft</span></td>
+<td class="p-4 text-right">
+<button class="text-primary hover:text-opacity-80 font-bold">Edit</button>
+<button class="text-red-500 hover:text-red-700 ml-4 font-bold">Delete</button>
+</td>
+</tr>
+<tr class="border-b border-secondary/30">
+<td class="p-4">Urban Green Spaces</td>
+<td class="p-4 text-text-secondary">Agus Setiawan</td>
+<td class="p-4 text-text-secondary">2024-03-25</td>
+<td class="p-4"><span class="bg-accent/50 text-text-primary px-3 py-1 rounded-full text-sm font-medium">Published</span></td>
+<td class="p-4 text-right">
+<button class="text-primary hover:text-opacity-80 font-bold">Edit</button>
+<button class="text-red-500 hover:text-red-700 ml-4 font-bold">Delete</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="bg-white rounded-xl shadow-soft overflow-hidden">
+<div class="p-6 flex justify-between items-center">
+<h2 class="text-2xl font-bold text-text-primary">Manage Feedback</h2>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-background border-b border-secondary/50">
+<th class="p-4 font-bold">User</th>
+<th class="p-4 font-bold">Feedback</th>
+<th class="p-4 font-bold">Date</th>
+<th class="p-4 font-bold text-right">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-secondary/30">
+<td class="p-4">User 1</td>
+<td class="p-4 text-text-secondary">Great initiative on waste management!</td>
+<td class="p-4 text-text-secondary">2024-01-10</td>
+<td class="p-4 text-right"><button class="text-primary hover:text-opacity-80 font-bold">View</button></td>
+</tr>
+<tr class="border-b border-secondary/30">
+<td class="p-4">User 2</td>
+<td class="p-4 text-text-secondary">More public parks needed in the city.</td>
+<td class="p-4 text-text-secondary">2024-02-15</td>
+<td class="p-4 text-right"><button class="text-primary hover:text-opacity-80 font-bold">View</button></td>
+</tr>
+<tr>
+<td class="p-4">User 3</td>
+<td class="p-4 text-text-secondary">The new recycling program is very effective.</td>
+<td class="p-4 text-text-secondary">2024-03-20</td>
+<td class="p-4 text-right"><button class="text-primary hover:text-opacity-80 font-bold">View</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>
